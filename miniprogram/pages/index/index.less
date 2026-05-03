@@ -1,61 +1,126 @@
-/**index.less**/
 page {
   height: 100vh;
   display: flex;
   flex-direction: column;
+  background: #f5f6fa;
 }
+
 .scrollarea {
   flex: 1;
-  overflow-y: hidden;
+  height: 0;
 }
 
-.userinfo {
+.home {
+  padding: 32rpx 40rpx 80rpx;
+  box-sizing: border-box;
+}
+
+.hero {
+  padding: 48rpx 0 56rpx;
+}
+
+.hero-title {
+  display: block;
+  font-size: 44rpx;
+  font-weight: 600;
+  color: #1a1a1a;
+  letter-spacing: 1rpx;
+}
+
+.hero-sub {
+  display: block;
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  color: #6b7280;
+}
+
+.cloud-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16rpx;
+  padding: 20rpx 24rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  border: 1rpx solid #e5e7eb;
+  margin-bottom: 28rpx;
+}
+
+.cloud-bar.muted {
+  background: #f9fafb;
+}
+
+.cloud-text {
+  flex: 1;
+  min-width: 200rpx;
+  font-size: 24rpx;
+  color: #374151;
+}
+
+.cloud-btn {
+  font-size: 22rpx;
+}
+
+.cloud-btn.outline {
+  background: #fff;
+  color: #6b7280;
+}
+
+.section-label {
+  font-size: 24rpx;
+  color: #9ca3af;
+  margin-bottom: 20rpx;
+}
+
+.role-grid {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  color: #aaa;
-  width: 80%;
+  gap: 24rpx;
 }
 
-.userinfo-avatar {
-  overflow: hidden;
-  width: 128rpx;
-  height: 128rpx;
-  margin: 20rpx;
-  border-radius: 50%;
+.role-card {
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  padding: 28rpx 24rpx;
+  background: #fff;
+  color: #111827;
+  border: 1rpx solid #e5e7eb;
+  line-height: 1.4;
 }
 
-.usermotto {
-  margin-top: 200px;
-}
-.avatar-wrapper {
-  padding: 0;
-  width: 56px !important;
-  border-radius: 8px;
-  margin-top: 40px;
-  margin-bottom: 40px;
+.role-card.primary {
+  border-color: #2563eb;
+  color: #1d4ed8;
 }
 
-.avatar {
-  display: block;
-  width: 56px;
-  height: 56px;
+.role-card.accent {
+  border-color: #7c3aed;
+  color: #6d28d9;
 }
 
-.nickname-wrapper {
+.role-card.warn {
+  border-color: #f59e0b;
+  color: #b45309;
+}
+
+.footer-actions {
+  margin-top: 48rpx;
   display: flex;
-  width: 100%;
-  padding: 16px;
-  box-sizing: border-box;
-  border-top: .5px solid rgba(0, 0, 0, 0.1);
-  border-bottom: .5px solid rgba(0, 0, 0, 0.1);
-  color: black;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  align-items: center;
 }
 
-.nickname-label {
-  width: 105px;
+.link-btn {
+  background: transparent;
+  color: #6b7280;
+  font-size: 24rpx;
 }
 
-.nickname-input {
-  flex: 1;
+.link-btn.danger {
+  color: #dc2626;
+}
+
+.link-btn.primary {
+  color: #2563eb;
 }

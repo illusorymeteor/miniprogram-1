@@ -1,0 +1,79 @@
+<view class="page">
+
+  <view class="hero">
+
+    <text class="title">班级建设积分</text>
+
+    <text class="sub" wx:if="{{loginPortal === 'student'}}">学生登录：使用学号与密码。{{demoStudentHint}}。换微信仍可用学号密码登录他人账号。</text>
+
+    <text class="sub" wx:else>教师登录：使用工号与密码。{{demoTeacherHint}}。学生端请切换「学生登录」。</text>
+
+  </view>
+
+
+
+  <view class="portal-tabs">
+
+    <view class="portal-tab {{loginPortal === 'student' ? 'on' : ''}}" bindtap="onPortalStudent">学生登录</view>
+
+    <view class="portal-tab {{loginPortal === 'teacher' ? 'on' : ''}}" bindtap="onPortalTeacher">教师登录</view>
+
+  </view>
+
+
+
+  <view class="card" wx:if="{{!showRegister}}">
+
+    <view class="card-title">{{loginPortal === 'student' ? '学生登录' : '教师登录'}}</view>
+
+    <input class="field" placeholder="{{loginPortal === 'student' ? '学号' : '工号 / 学号'}}" value="{{studentNoLogin}}" bindinput="onStudentNoLogin" />
+
+    <input class="field" password placeholder="密码" value="{{password}}" bindinput="onPassword" />
+
+    <button class="btn primary" loading="{{loading}}" disabled="{{loading}}" bindtap="onLogin">登录</button>
+
+    <button class="btn ghost" wx:if="{{hasSession}}" bindtap="onEnterWithSession">使用上次登录进入首页</button>
+
+    <button class="btn ghost" wx:if="{{hasSession}}" bindtap="onClearSession">清除本机登录信息</button>
+
+    <button class="btn ghost" wx:if="{{loginPortal === 'student'}}" bindtap="onShowRegister">注册新账号</button>
+
+  </view>
+
+
+
+  <view class="card" wx:if="{{showRegister && loginPortal === 'student'}}">
+
+    <view class="card-title">注册</view>
+
+    <input class="field" placeholder="学号（唯一）" value="{{regStudentNo}}" bindinput="onRegStudentNo" />
+
+    <input class="field" placeholder="姓名（仅注册时填写一次）" value="{{regRealName}}" bindinput="onRegRealName" />
+
+    <input class="field" password placeholder="密码（至少 4 位）" value="{{regPassword}}" bindinput="onRegPassword" />
+
+    <input class="field" password placeholder="确认密码" value="{{regPassword2}}" bindinput="onRegPassword2" />
+
+    <text class="muted block">每个微信号只能自助注册一个学号；其他学号请用密码直接登录。身份固定为学生；班委由辅导员指定。若本机仅有内置学号登录产生的账号（未完成自助注册），可在此注册为正式学号并覆盖该条绑定。</text>
+
+    <button class="btn primary" loading="{{loading}}" disabled="{{loading}}" bindtap="onRegister">注册并登录</button>
+
+    <button class="btn ghost" bindtap="onBackLogin">返回登录</button>
+
+  </view>
+
+
+
+  <view class="tip" wx:if="{{tip}}">{{tip}}</view>
+
+
+
+  <view class="hint">
+
+    <text>1. 云数据库 users；2. 部署云函数 auth；3. 班委由辅导员在「辅导员端」设置。</text>
+
+  </view>
+
+</view>
+
+

@@ -1,54 +1,86 @@
-// index.ts
-// 获取应用实例
-const app = getApp<IAppOption>()
-const defaultAvatarUrl = 'https://mmbiz.qpic.cn/mmbiz/icTdbqWNOwNRna42FI242Lcia07jQodd2FJGIYQfG0LAJGFxM4FbnQP6yfMxBgJ0F3YRqJCJ1aPAK2dQagdusBZg/0'
+import { hydrateClassStateFromCloud } from '../../services/cloudClassState'
+import { getStoredCloudUser, logoutCloudUser } from '../../services/cloudAuth'
 
-Component({
+type CloudBanner = {
+  studentNo: string
+  nickName: string
+  userId: string
+  role: string
+}
+
+Page({
   data: {
-    motto: 'Hello World',
-    userInfo: {
-      avatarUrl: defaultAvatarUrl,
-      nickName: '',
-    },
-    hasUserInfo: false,
-    canIUseGetUserProfile: wx.canIUse('getUserProfile'),
-    canIUseNicknameComp: wx.canIUse('input.type.nickname'),
+    title: '班级建设积分小程序',
+    cloudUser: null as CloudBanner | null,
   },
-  methods: {
-    // 事件处理函数
-    bindViewTap() {
+  onShow() {
+    const u = getStoredCloudUser()
+    this.setData({
+      cloudUser:
+        u != null
+          ? {
+              studentNo: u.studentNo != null && u.studentNo !== '' ? u.studentNo : '—',
+              nickName: u.nickName,
+              userId: u.userId,
+              role: u.role,
+            }
+          : null,
+    })
+  },
+  goMyDesk() {
+    const u = getStoredCloudUser()
+    if (u == null) {
+      wx.showToast({ title: '请先完成云登录', icon: 'none' })
+      return
+    }
+    if (u.role === 'TEACHER') {
       wx.navigateTo({
-        url: '../logs/logs',
+        url: '/pages/counselor/counselor?userId=' + encodeURIComponent(u.userId),
       })
-    },
-    onChooseAvatar(e: any) {
-      const { avatarUrl } = e.detail
-      const { nickName } = this.data.userInfo
-      this.setData({
-        "userInfo.avatarUrl": avatarUrl,
-        hasUserInfo: nickName && avatarUrl && avatarUrl !== defaultAvatarUrl,
+      return
+    }
+    if (u.role === 'MONITOR') {
+      wx.navigateTo({
+        url: '/pages/committee/committee?userId=' + encodeURIComponent(u.userId),
       })
-    },
-    onInputChange(e: any) {
-      const nickName = e.detail.value
-      const { avatarUrl } = this.data.userInfo
-      this.setData({
-        "userInfo.nickName": nickName,
-        hasUserInfo: nickName && avatarUrl && avatarUrl !== defaultAvatarUrl,
-      })
-    },
-    getUserProfile() {
-      // 推荐使用wx.getUserProfile获取用户信息，开发者每次通过该接口获取用户个人信息均需用户确认，开发者妥善保管用户快速填写的头像昵称，避免重复弹窗
-      wx.getUserProfile({
-        desc: '展示用户信息', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
-        success: (res) => {
-          console.log(res)
-          this.setData({
-            userInfo: res.userInfo,
-            hasUserInfo: true
-          })
+      return
+    }
+    wx.navigateTo({
+      url: '/pages/student/student?userId=' + encodeURIComponent(u.userId),
+    })
+  },
+  goAuth() {
+    wx.navigateTo({ url: '/pages/auth/auth' })
+  },
+  onLogoutCloud() {
+    wx.showModal({
+      title: '退出云账号',
+      content: '清除本机云登录信息（本地班级数据仍保留）',
+      success: (res) => {
+        if (res.confirm) {
+          logoutCloudUser()
+          this.setData({ cloudUser: null })
+          wx.reLaunch({ url: '/pages/auth/auth' })
         }
-      })
-    },
+      },
+    })
+  },
+  async onCloudClassSync() {
+    if (!wx.cloud) {
+      wx.showToast({ title: '未启用云开发', icon: 'none' })
+      return
+    }
+    wx.showLoading({ title: '同步班级数据' })
+    try {
+      await hydrateClassStateFromCloud()
+      wx.showToast({ title: '已同步', icon: 'success' })
+    } catch {
+      wx.showToast({ title: '同步失败', icon: 'none' })
+    } finally {
+      wx.hideLoading()
+    }
+  },
+  goLogs() {
+    wx.navigateTo({ url: '/pages/logs/logs' })
   },
 })

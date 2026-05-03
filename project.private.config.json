@@ -1,11 +1,12 @@
 {
   "libVersion": "2.32.3",
   "projectname": "miniprogram-1",
+  "cloudbaseEnv": "cloud1-d2g4mrz2d3f19ce7c",
   "setting": {
     "urlCheck": true,
     "coverView": false,
     "lazyloadPlaceholderEnable": false,
-    "skylineRenderEnable": true,
+    "skylineRenderEnable": false,
     "preloadBackgroundData": false,
     "autoAudits": false,
     "useApiHook": true,

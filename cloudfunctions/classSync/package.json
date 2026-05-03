@@ -1,0 +1,9 @@
+{
+  "name": "classSync",
+  "version": "1.0.0",
+  "description": "班级活动与积分等整包同步到 class_state",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

@@ -1,6 +1,10 @@
 {
   "pages": [
+    "pages/auth/auth",
     "pages/index/index",
+    "pages/student/student",
+    "pages/committee/committee",
+    "pages/counselor/counselor",
     "pages/logs/logs"
   ],
   "window": {

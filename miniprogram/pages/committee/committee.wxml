@@ -1,0 +1,67 @@
+<view class="page">
+  <view class="card">
+    <view class="card-title">发布活动</view>
+    <view class="label">活动标题</view>
+    <input class="field" placeholder="请输入活动标题" value="{{pubTitle}}" bindinput="onPubTitle" />
+    <view class="label">活动日期</view>
+    <picker mode="date" value="{{pubDate}}" start="{{pubDateStart}}" bindchange="onPickPubDate">
+      <view class="picker-val">{{pubDate}}</view>
+    </picker>
+    <view class="label">活动时间</view>
+    <picker mode="time" value="{{pubTimeOnly}}" bindchange="onPickPubTime">
+      <view class="picker-val">{{pubTimeOnly}}</view>
+    </picker>
+    <view class="label">地点</view>
+    <picker mode="selector" range="{{placeOptions}}" value="{{placeIndex}}" bindchange="onPickPlaceIdx">
+      <view class="picker-val">{{placeOptions[placeIndex]}}</view>
+    </picker>
+    <view class="label">名额</view>
+    <input class="field" type="number" placeholder="人数" value="{{pubQuota}}" bindinput="onPubQuota" />
+    <button class="btn primary" bindtap="onPublish">发布</button>
+  </view>
+
+  <view class="card">
+    <view class="card-title">审核报名</view>
+    <view wx:if="{{!pending.length}}" class="muted">暂无待审核</view>
+    <block wx:for="{{pending}}" wx:key="registrationId">
+      <view class="pend-row">
+        <view class="pend-main">
+          <text class="pend-title">{{item.activityTitle}}</text>
+          <text class="pend-meta">{{item.studentName}} · {{item.registerTime}}</text>
+        </view>
+        <view class="pend-actions">
+          <button class="mini ok" size="mini" data-id="{{item.registrationId}}" data-ok="1" bindtap="onAudit">通过</button>
+          <button class="mini no" size="mini" data-id="{{item.registrationId}}" data-ok="0" bindtap="onAudit">驳回</button>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="card">
+    <view class="card-title">记录活动参与（含积分计算）</view>
+    <view class="label">活动</view>
+    <picker mode="selector" range="{{activityLabels}}" value="{{activityIndex}}" bindchange="onPickActivity">
+      <view class="picker-val">{{activityLabels[activityIndex]}}</view>
+    </picker>
+    <view class="label">学生</view>
+    <picker mode="selector" range="{{studentLabels}}" value="{{studentIndex}}" bindchange="onPickStudent">
+      <view class="picker-val">{{studentLabels[studentIndex]}}</view>
+    </picker>
+    <view class="row">
+      <text>出席</text>
+      <switch checked="{{attended}}" bindchange="onToggleAttend" />
+    </view>
+    <input class="field" type="number" placeholder="参与积分 0-500" value="{{basePoints}}" bindinput="onBasePts" />
+    <button class="btn" bindtap="onRecordPart">保存参与并计分</button>
+  </view>
+
+  <view class="card">
+    <view class="card-title">管理积分（手工调整）</view>
+    <picker mode="selector" range="{{studentLabels}}" value="{{mpStudentIndex}}" bindchange="onPickMpStudent">
+      <view class="picker-val">{{studentLabels[mpStudentIndex]}}</view>
+    </picker>
+    <input class="field" type="number" placeholder="增减分（可为负）" value="{{mpDelta}}" bindinput="onMpDelta" />
+    <input class="field" placeholder="事由" value="{{mpReason}}" bindinput="onMpReason" />
+    <button class="btn primary" bindtap="onManagePoints">提交调整</button>
+  </view>
+</view>

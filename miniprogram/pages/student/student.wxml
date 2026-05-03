@@ -1,0 +1,75 @@
+<view class="page">
+  <view class="head">
+    <text class="greet">你好，{{userName}}</text>
+    <text class="sub">查看活动、积分、排名、问答与预警</text>
+  </view>
+
+  <view class="card">
+    <view class="card-title">个人积分</view>
+    <view class="points-big">{{totalPoints}}</view>
+    <view class="card-title small">流水</view>
+    <view wx:if="{{!logs.length}}" class="muted">暂无流水</view>
+    <block wx:for="{{logs}}" wx:key="logId">
+      <view class="log-row">
+        <text class="log-reason">{{item.reason}}</text>
+        <text class="log-delta {{item.pointChange >= 0 ? 'pos' : 'neg'}}">{{item.pointChange >= 0 ? '+' : ''}}{{item.pointChange}}</text>
+      </view>
+    </block>
+  </view>
+
+  <view class="card">
+    <view class="row-between">
+      <text class="card-title">积分排名</text>
+      <button class="mini" size="mini" bindtap="onPullRanking">更新排名</button>
+    </view>
+    <block wx:for="{{ranking}}" wx:key="studentId">
+      <view class="rank-row">
+        <text class="rank-no">第{{item.rankNo}}名</text>
+        <text class="rank-name">{{item.name}}</text>
+        <text class="rank-pts">{{item.totalPoints}} 分</text>
+      </view>
+    </block>
+  </view>
+
+  <view class="card">
+    <view class="card-title">活动与报名</view>
+    <block wx:for="{{activities}}" wx:key="activityId">
+      <view class="act-row">
+        <view class="act-main">
+          <text class="act-title">{{item.title}}</text>
+          <text class="act-meta">{{item.time}} · {{item.place}}</text>
+          <text class="act-meta">名额 {{item.quota}}</text>
+        </view>
+        <view class="act-side">
+          <text wx:if="{{item.regStatus}}" class="tag">{{item.regStatus}}</text>
+          <button wx:if="{{item.canSignUp}}" class="mini primary" size="mini" data-id="{{item.activityId}}" bindtap="onSignUp">报名</button>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="card">
+    <view class="card-title">知识问答</view>
+    <block wx:for="{{questions}}" wx:for-item="q" wx:key="questionId">
+      <view class="q-block">
+        <text class="q-text">{{q.content}}</text>
+        <view class="opts">
+          <block wx:for="{{q.options}}" wx:for-item="opt" wx:for-index="idx" wx:key="idx">
+            <button class="opt-btn" size="mini" data-qid="{{q.questionId}}" data-idx="{{idx}}" bindtap="onPickAnswer">{{opt}}</button>
+          </block>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="card">
+    <view class="card-title">低分预警</view>
+    <view wx:if="{{!warnings.length}}" class="muted">暂无预警记录</view>
+    <block wx:for="{{warnings}}" wx:key="warningId">
+      <view class="warn-row">
+        <text class="warn-msg">{{item.message}}</text>
+        <text class="warn-meta">{{item.createdAt}} · {{item.status}}</text>
+      </view>
+    </block>
+  </view>
+</view>
